@@ -42,16 +42,22 @@ jobs:
           tail -n 60 build.log
           exit $code
 
-      # 失败时把完整日志提交回仓库，方便在本地/API 直接查看
-      - name: Publish failure log
+      # 失败时把关键错误行提交回仓库，方便直接读取
+      - name: Publish failure summary
         if: failure()
         shell: bash
         run: |
-          cp build.log ci-failure.log || true
+          {
+            echo "============ gradle / javac 关键行 ============"
+            grep -n -E "What went wrong|Could not resolve|Could not find|does not exist|error:|symbol:|location:|FAILURE:|Caused by" build.log | head -n 150
+            echo
+            echo "============ 依赖解析结果 ============"
+            grep -n -E "GT5-Unofficial|StructureLib|GTNHLib|retrofuturagradle|gtnhgradle" build.log | head -n 40
+          } > ci-failure.log
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ci-failure.log
-          git commit -m "ci: failure log [skip ci]" || true
+          git commit -m "ci: failure summary [skip ci]" || true
           git push || true
 
       - name: Upload jar
