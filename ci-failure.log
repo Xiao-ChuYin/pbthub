@@ -1,64 +1,18 @@
 ### 1) 前 8 条 javac 错误（含上下文）
-75:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: cannot access appeng.api.crafting.ICraftingIconProvider
+75:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: com.example.pbthub.PlatinumBasedTreatment is not abstract and does not override abstract method getTexture(gregtech.api.interfaces.tileentity.IGregTechTileEntity,net.minecraftforge.common.util.ForgeDirection,net.minecraftforge.common.util.ForgeDirection,int,boolean,boolean) in gregtech.api.interfaces.metatileentity.IMetaTileEntity
 76-public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
 77-       ^
-78-  class file for appeng.api.crafting.ICraftingIconProvider not found
-79:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumHubMod.java:33: error: cannot find symbol
-80-        PLATINUM_HUB = machine.getStackForm(1);
-81-                              ^
-82-  symbol:   method getStackForm(int)
+78-Note: /home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java uses or overrides a deprecated API.
 --
-84:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: type argument com.example.pbthub.PlatinumBasedTreatment is not within bounds of type-variable T
-85-public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
-86-                                                                           ^
-87:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:76: error: method does not override or implement a method from a supertype
-88-    @Override
-89-    ^
-90:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:92: error: method activeCoils in class gregtech.api.util.GTStructureUtility cannot be applied to given types;
-91-                    GTStructureUtility.activeCoils(
-92-                                      ^
-93-  required: com.gtnewhorizon.structurelib.structure.IStructureElement<T>
+92:  /home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: com.example.pbthub.PlatinumBasedTreatment is not abstract and does not override abstract method getTexture(gregtech.api.interfaces.tileentity.IGregTechTileEntity,net.minecraftforge.common.util.ForgeDirection,net.minecraftforge.common.util.ForgeDirection,int,boolean,boolean) in gregtech.api.interfaces.metatileentity.IMetaTileEntity
+93-  public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+94-         ^
+95-  1 error
 --
-96:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:107: error: method atLeast in class gregtech.api.util.HatchElementBuilder<T> cannot be applied to given types;
-97-                    .atLeast(
-98-                    ^
-99-  required: gregtech.api.interfaces.IHatchElement<? super com.example.pbthub.PlatinumBasedTreatment>[]
---
-102:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:115: error: cannot find symbol
-103-                        StructureUtility.onElementPass(x -> ++x.mCountCasing, Casings.MultiUseCasing.asElement())))
-104-                                                               ^
-105-  symbol:   variable mCountCasing
---
-107:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:122: error: method does not override or implement a method from a supertype
-108-    @Override
-109-    ^
-110:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:124: error: cannot find symbol
-111-        buildPiece(STRUCTURE_PIECE_MAIN, stackSize, hintsOnly, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET);
-112-        ^
-113-  symbol:   method buildPiece(java.lang.String,net.minecraft.item.ItemStack,boolean,int,int,int)
---
-115:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:127: error: method does not override or implement a method from a supertype
-116-    @Override
-117-    ^
-118:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:129: error: cannot find symbol
-119-        if (mMachine) return -1;
-120-            ^
-121-  symbol:   variable mMachine
---
-123:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:129: error: illegal start of type
-124-        if (mMachine) return -1;
-125-           ^
-126:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:130: error: cannot find symbol
-127-        return survivalBuildPiece(
-128-               ^
-129-  symbol:   method survivalBuildPiece(java.lang.String,net.minecraft.item.ItemStack,int,int,int,int,com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment,boolean,boolean)
---
-131:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:142: error: method does not override or implement a method from a supertype
-132-    @Override
-133-    ^
-134:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:145: error: cannot find symbol
-135-        if (!checkPiece(STRUCTURE_PIECE_MAIN, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET, errors)) return;
-136-             ^
+137:/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: com.example.pbthub.PlatinumBasedTreatment is not abstract and does not override abstract method getTexture(gregtech.api.interfaces.tileentity.IGregTechTileEntity,net.minecraftforge.common.util.ForgeDirection,net.minecraftforge.common.util.ForgeDirection,int,boolean,boolean) in gregtech.api.interfaces.metatileentity.IMetaTileEntity
+138-public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+139-       ^
+140-Note: /home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java uses or overrides a deprecated API.
 
 ### 2) 首个出错文件之前的依赖/配置提示
-178:* What went wrong:
+89:* What went wrong:
