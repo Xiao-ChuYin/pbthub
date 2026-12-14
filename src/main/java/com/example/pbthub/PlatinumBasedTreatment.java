@@ -18,6 +18,7 @@ import gregtech.api.enums.HatchElement;
 import gregtech.api.enums.HeatingCoilLevel;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.ITexture;
+import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.logic.ProcessingLogic;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
@@ -32,25 +33,19 @@ import gregtech.api.util.ParallelHelper;
 import gregtech.common.misc.GTStructureChannels;
 
 /**
- * 铂处理综合枢纽（Platinum Based Treatment）。
- *
- * 移植自 GTNotLeisure 的同名多方块，结构定义逐字保留，仅做了以下改动：
- * 1. 基类由 GTNL 的 MultiMachineBase 换成 GT 原生的 MTEExtendedPowerMultiBlockBase；
- * 2. 提示框由 GTNLMultiblockTooltipBuilder 换成 GT 原生 MultiblockTooltipBuilder；
- * 3. 外壳贴图 ID 从 getCasingTextureID() 改为 Casings.MultiUseCasing.getTextureId()；
- * 4. 去掉 GTNL 专有的 setupParameters() / getRecipeCatalystPriority() / getTexture()。
+ * Platinum Based Treatment multiblock, ported from GTNotLeisure.
+ * Structure definition kept verbatim; only base class, tooltip and a few GTNL-only hooks were replaced.
  */
 public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
     implements ISurvivalConstructable {
 
     private static final String STRUCTURE_PIECE_MAIN = "main";
 
-    /** 结构文件路径：src/main/resources/assets/<你的modid>/multiblock/platinum_based_treatment.mbs */
     private static final String MBS_PATH = "/assets/pbthub/multiblock/platinum_based_treatment.mbs";
 
     private static final String[][] shape = MbsStructureCodec.readResource(MBS_PATH);
 
-    /** 控制器相对位置（与原始代码一致），结构真实尺寸为 17 x 18 x 15 */
+    /** controller offset, structure is 17 x 18 x 15 */
     private static final int HORIZONTAL_OFF_SET = 7;
     private static final int VERTICAL_OFF_SET = 15;
     private static final int DEPTH_OFF_SET = 0;
@@ -67,6 +62,11 @@ public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<Plati
         super(aName);
     }
 
+    @Override
+    public IMetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
+        return new PlatinumBasedTreatment(this.mName);
+    }
+
     public HeatingCoilLevel getMCoilLevel() {
         return mCoilLevel;
     }
@@ -75,7 +75,7 @@ public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<Plati
         mCoilLevel = level;
     }
 
-    // ========================= 结构定义 =========================
+    // ========================= structure =========================
 
     @Override
     public IStructureDefinition<PlatinumBasedTreatment> getStructureDefinition() {
@@ -148,14 +148,14 @@ public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<Plati
         mCountCasing = 0;
         if (!checkPiece(STRUCTURE_PIECE_MAIN, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET, errors)) return;
 
-        // 原始值是 30。这里放宽到 26：O 位共 56 个，留够输入/输出/维护/能源的位置。
+        // original value is 30; relaxed to 26 because there are 56 hatch slots
         checkCasingMin(errors, mCountCasing, 26);
 
-        // 消声仓必须恰好 6 个（GT 原生方法）
+        // exactly 6 mufflers
         checkHatchExact(errors, HatchElement.Muffler, 6);
     }
 
-    // ========================= 运行逻辑 =========================
+    // ========================= processing =========================
 
     @Override
     protected ProcessingLogic createProcessingLogic() {
@@ -171,12 +171,12 @@ public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<Plati
         return logic;
     }
 
-    /** 线圈每升一级：EU -5% */
+    /** -5% EU per coil tier */
     private double euDiscount() {
         return 1.0D - getMCoilLevel().getTier() * 0.05D;
     }
 
-    /** 线圈每升一级：时长 -5% */
+    /** -5% duration per coil tier */
     private double durationModifier() {
         return 1.0D - getMCoilLevel().getTier() * 0.05D;
     }
@@ -186,23 +186,23 @@ public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<Plati
         return GTUtility.getTier(this.getMaxInputVoltage()) * 4 + 8;
     }
 
-    // ========================= 提示框 =========================
+    // ========================= tooltip =========================
 
     @Override
     public MultiblockTooltipBuilder createTooltip() {
         return new MultiblockTooltipBuilder().addMachineType("Platinum Based Treatment")
-            .addInfo("单步完成铂族金属的分离与提纯")
-            .addInfo("线圈等级每提升一级：耗电 -5%，耗时 -5%")
-            .addInfo("并行数 = 当前电压等级 x 4 + 8")
+            .addInfo("Single-step separation and refining of platinum group metals")
+            .addInfo("Each coil tier: -5% EU, -5% duration")
+            .addInfo("Parallels = voltage tier x 4 + 8")
             .beginStructureBlock(15, 17, 18, false)
-            .addController("控制器")
-            .addCasingInfoRange("多用途外壳 / 仓室", 26, 56, false)
-            .addOtherStructurePart("消声仓", "恰好 6 个", 2)
-            .addStructureInfo("必须使用 IV 超导线圈方块")
+            .addController("Controller")
+            .addCasingInfoRange("Multi-Use Casing", 26, 56, false)
+            .addOtherStructurePart("Muffler Hatch", "exactly 6", 2)
+            .addStructureInfo("Requires IV Solenoid Superconductor Coil")
             .toolTipFinisher();
     }
 
-    // ========================= 贴图 =========================
+    // ========================= texture =========================
 
     @Override
     public ITexture[] getTexture(IGregTechTileEntity baseMetaTileEntity, ForgeDirection side, ForgeDirection facing,
