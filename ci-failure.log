@@ -1,0 +1,353 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+Recommend replacing '4.19.0' with '4.19' for Eclipse JDT
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+
+> Task :compileInjectedInterfacesJava NO-SOURCE
+> Task :extractDependencyATs SKIPPED
+> Task :generateForgeSrgMappings SKIPPED
+> Task :downloadVanillaJars SKIPPED
+> Task :mergeVanillaSidedJars
+
+> Task :deobfuscateMergedJarToSrg
+Applying SpecialSource
+Loading 2 AccessTransformers
+Loading AccessTransformer /home/runner/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/unpacked/src/main/resources/fml_at.cfg
+Loading AccessTransformer /home/runner/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/unpacked/src/main/resources/forge_at.cfg
+INFO: merging AccessMap net/minecraft/item/ItemBlock/field_150939_a from AccessChange(clear=0, set=0, vis=1) with AccessChange(clear=0, set=0, vis=1)
+Renamed 0 AT entries
+Applying Exceptor
+Cleaning up generated debuginfo
+
+> Task :downloadFernflower SKIPPED
+
+> Task :decompileSrgJar
+Using cached decompiled jar from /home/runner/.gradle/caches/retro_futura_gradle/fernflower-cache/f857d0a5dc440e9576a099ffe2dcf0f57f62ec6a9a90cdd7e8a27d4573e0504b-d253f2106b6c42cd09e68e3eb271a05bffc1063ab065ac1a7425f1586d3b5891.jar
+
+> Task :cleanupDecompSrgJar
+Fixup stage 1 - applying FF patches
+  Stage 1 took 2731 ms
+Fixup stage 2 - applying MCP patches
+  Stage 2 took 70 ms
+Fixup stage 3 - applying MCP cleanup
+  Stage 3 took 4715 ms
+Saving the fixed-up jar
+
+> Task :patchDecompiledJar
+Patching sources: 2 patch archives, 2 injection directories
+Applied 311 patches
+
+> Task :applyJST
+
+> Task :remapDecompiledJar
+Applied 589 missing generics
+
+> Task :decompressDecompiledSources
+> Task :processInjectedInterfacesResources NO-SOURCE
+> Task :injectedInterfacesClasses UP-TO-DATE
+
+> Task :compilePatchedMcJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processPatchedMcResources
+> Task :patchedMcClasses
+> Task :compileApiJava NO-SOURCE
+> Task :processApiResources NO-SOURCE
+> Task :apiClasses UP-TO-DATE
+> Task :injectTags
+> Task :compileInjectedTagsJava NO-SOURCE
+> Task :extractNatives2
+> Task :createMcLauncherFiles
+> Task :compileMcLauncherJava
+> Task :processInjectedTagsResources NO-SOURCE
+> Task :injectedTagsClasses UP-TO-DATE
+> Task :processMcLauncherResources NO-SOURCE
+> Task :mcLauncherClasses
+
+> Task :compileJava
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: cannot access appeng.api.crafting.ICraftingIconProvider
+public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+       ^
+  class file for appeng.api.crafting.ICraftingIconProvider not found
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: type argument com.example.pbthub.PlatinumBasedTreatment is not within bounds of type-variable T
+public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+                                                                           ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:76: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:92: error: method activeCoils in class gregtech.api.util.GTStructureUtility cannot be applied to given types;
+                    GTStructureUtility.activeCoils(
+                                      ^
+  required: com.gtnewhorizon.structurelib.structure.IStructureElement<T>
+  found: com.gtnewhorizon.structurelib.structure.IStructureElement<com.example.pbthub.PlatinumBasedTreatment>
+  reason: inference variable T has incompatible upper bounds gregtech.api.metatileentity.implementations.MTEMultiBlockBase,com.example.pbthub.PlatinumBasedTreatment,java.lang.Object
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:107: error: method atLeast in class gregtech.api.util.HatchElementBuilder<T> cannot be applied to given types;
+                    .atLeast(
+                    ^
+  required: gregtech.api.interfaces.IHatchElement<? super com.example.pbthub.PlatinumBasedTreatment>[]
+  found: gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.interfaces.IHatchElement<gregtech.api.metatileentity.implementations.MTEMultiBlockBase>
+  reason: varargs mismatch; gregtech.api.enums.HatchElement cannot be converted to gregtech.api.interfaces.IHatchElement<? super com.example.pbthub.PlatinumBasedTreatment>
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:115: error: cannot find symbol
+                        StructureUtility.onElementPass(x -> ++x.mCountCasing, Casings.MultiUseCasing.asElement())))
+                                                               ^
+  symbol:   variable mCountCasing
+  location: variable x of type java.lang.Object
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:122: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:124: error: cannot find symbol
+        buildPiece(STRUCTURE_PIECE_MAIN, stackSize, hintsOnly, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET);
+        ^
+  symbol:   method buildPiece(java.lang.String,net.minecraft.item.ItemStack,boolean,int,int,int)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:127: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:129: error: cannot find symbol
+        if (mMachine) return -1;
+            ^
+  symbol:   variable mMachine
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:129: error: illegal start of type
+        if (mMachine) return -1;
+           ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:130: error: cannot find symbol
+        return survivalBuildPiece(
+               ^
+  symbol:   method survivalBuildPiece(java.lang.String,net.minecraft.item.ItemStack,int,int,int,int,com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment,boolean,boolean)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:142: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:145: error: cannot find symbol
+        if (!checkPiece(STRUCTURE_PIECE_MAIN, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET, errors)) return;
+             ^
+  symbol:   method checkPiece(java.lang.String,int,int,int,java.util.List<gregtech.api.structure.error.StructureError>)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:148: error: cannot find symbol
+        checkCasingMin(errors, mCountCasing, 26);
+        ^
+  symbol:   method checkCasingMin(java.util.List<gregtech.api.structure.error.StructureError>,int,int)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:151: error: cannot find symbol
+        checkHatchExact(errors, HatchElement.Muffler, 6);
+        ^
+  symbol:   method checkHatchExact(java.util.List<gregtech.api.structure.error.StructureError>,gregtech.api.enums.HatchElement,int)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:156: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:166: error: cannot find symbol
+        logic.setMaxParallelSupplier(this::getMaxParallelRecipes);
+                                     ^
+  symbol:   variable this
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:180: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:182: error: cannot find symbol
+        return GTUtility.getTier(this.getMaxInputVoltage()) * 4 + 8;
+                                 ^
+  symbol:   variable this
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:187: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumHubMod.java:33: error: cannot find symbol
+        PLATINUM_HUB = machine.getStackForm(1);
+                              ^
+  symbol:   method getStackForm(int)
+  location: variable machine of type com.example.pbthub.PlatinumBasedTreatment
+Note: /home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+22 errors
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797220725256.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/pbthub/pbthub/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  /home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: cannot access appeng.api.crafting.ICraftingIconProvider
+  public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+         ^
+    class file for appeng.api.crafting.ICraftingIconProvider not found
+  22 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileJava'.
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: cannot access appeng.api.crafting.ICraftingIconProvider
+public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+       ^
+  class file for appeng.api.crafting.ICraftingIconProvider not found
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:39: error: type argument com.example.pbthub.PlatinumBasedTreatment is not within bounds of type-variable T
+public class PlatinumBasedTreatment extends MTEExtendedPowerMultiBlockBase<PlatinumBasedTreatment>
+                                                                           ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:76: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:92: error: method activeCoils in class gregtech.api.util.GTStructureUtility cannot be applied to given types;
+                    GTStructureUtility.activeCoils(
+                                      ^
+  required: com.gtnewhorizon.structurelib.structure.IStructureElement<T>
+  found: com.gtnewhorizon.structurelib.structure.IStructureElement<com.example.pbthub.PlatinumBasedTreatment>
+  reason: inference variable T has incompatible upper bounds gregtech.api.metatileentity.implementations.MTEMultiBlockBase,com.example.pbthub.PlatinumBasedTreatment,java.lang.Object
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:107: error: method atLeast in class gregtech.api.util.HatchElementBuilder<T> cannot be applied to given types;
+                    .atLeast(
+                    ^
+  required: gregtech.api.interfaces.IHatchElement<? super com.example.pbthub.PlatinumBasedTreatment>[]
+  found: gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.enums.HatchElement,gregtech.api.interfaces.IHatchElement<gregtech.api.metatileentity.implementations.MTEMultiBlockBase>
+  reason: varargs mismatch; gregtech.api.enums.HatchElement cannot be converted to gregtech.api.interfaces.IHatchElement<? super com.example.pbthub.PlatinumBasedTreatment>
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:115: error: cannot find symbol
+                        StructureUtility.onElementPass(x -> ++x.mCountCasing, Casings.MultiUseCasing.asElement())))
+                                                               ^
+  symbol:   variable mCountCasing
+  location: variable x of type java.lang.Object
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:122: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:124: error: cannot find symbol
+        buildPiece(STRUCTURE_PIECE_MAIN, stackSize, hintsOnly, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET);
+        ^
+  symbol:   method buildPiece(java.lang.String,net.minecraft.item.ItemStack,boolean,int,int,int)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:127: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:129: error: cannot find symbol
+        if (mMachine) return -1;
+            ^
+  symbol:   variable mMachine
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:129: error: illegal start of type
+        if (mMachine) return -1;
+           ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:130: error: cannot find symbol
+        return survivalBuildPiece(
+               ^
+  symbol:   method survivalBuildPiece(java.lang.String,net.minecraft.item.ItemStack,int,int,int,int,com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment,boolean,boolean)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:142: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:145: error: cannot find symbol
+        if (!checkPiece(STRUCTURE_PIECE_MAIN, HORIZONTAL_OFF_SET, VERTICAL_OFF_SET, DEPTH_OFF_SET, errors)) return;
+             ^
+  symbol:   method checkPiece(java.lang.String,int,int,int,java.util.List<gregtech.api.structure.error.StructureError>)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:148: error: cannot find symbol
+        checkCasingMin(errors, mCountCasing, 26);
+        ^
+  symbol:   method checkCasingMin(java.util.List<gregtech.api.structure.error.StructureError>,int,int)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:151: error: cannot find symbol
+        checkHatchExact(errors, HatchElement.Muffler, 6);
+        ^
+  symbol:   method checkHatchExact(java.util.List<gregtech.api.structure.error.StructureError>,gregtech.api.enums.HatchElement,int)
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:156: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:166: error: cannot find symbol
+        logic.setMaxParallelSupplier(this::getMaxParallelRecipes);
+                                     ^
+  symbol:   variable this
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:180: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:182: error: cannot find symbol
+        return GTUtility.getTier(this.getMaxInputVoltage()) * 4 + 8;
+                                 ^
+  symbol:   variable this
+  location: class com.example.pbthub.PlatinumBasedTreatment
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java:187: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumHubMod.java:33: error: cannot find symbol
+        PLATINUM_HUB = machine.getStackForm(1);
+                              ^
+  symbol:   method getStackForm(int)
+  location: variable machine of type com.example.pbthub.PlatinumBasedTreatment
+Note: /home/runner/work/pbthub/pbthub/src/main/java/com/example/pbthub/PlatinumBasedTreatment.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+22 errors
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:89)
+	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:50)
+	at org.gradle.api.internal.tasks.compile.daemon.AbstractIsolatedCompilerWorkerExecutor$CompilerWorkAction.execute(AbstractIsolatedCompilerWorkerExecutor.java:79)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.AbstractClassLoaderWorker$1.create(AbstractClassLoaderWorker.java:54)
+	at org.gradle.workers.internal.AbstractClassLoaderWorker$1.create(AbstractClassLoaderWorker.java:48)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+	at org.gradle.workers.internal.AbstractClassLoaderWorker.executeInClassLoader(AbstractClassLoaderWorker.java:48)
+	at org.gradle.workers.internal.FlatClassLoaderWorker.run(FlatClassLoaderWorker.java:32)
+	at org.gradle.workers.internal.FlatClassLoaderWorker.run(FlatClassLoaderWorker.java:22)
+	at org.gradle.workers.internal.WorkerDaemonServer.run(WorkerDaemonServer.java:109)
+	at org.gradle.workers.internal.WorkerDaemonServer.run(WorkerDaemonServer.java:78)
+	at org.gradle.process.internal.worker.request.WorkerAction.lambda$run$1(WorkerAction.java:150)
+	at org.gradle.process.internal.worker.child.WorkerLogEventListener.withWorkerLoggingProtocol(WorkerLogEventListener.java:41)
+	at org.gradle.process.internal.worker.request.WorkerAction.lambda$run$2(WorkerAction.java:150)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.process.internal.worker.request.WorkerAction.run(WorkerAction.java:142)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.remote.internal.hub.MessageHubBackedObjectConnection$DispatchWrapper.dispatch(MessageHubBackedObjectConnection.java:182)
+	at org.gradle.internal.remote.internal.hub.MessageHubBackedObjectConnection$DispatchWrapper.dispatch(MessageHubBackedObjectConnection.java:164)
+	at org.gradle.internal.remote.internal.hub.MessageHub$Handler.run(MessageHub.java:414)
+	... 2 more
+
+
+BUILD FAILED in 47s
+15 actionable tasks: 15 executed
