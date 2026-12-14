@@ -1,0 +1,11 @@
+dependencies {
+    // GT5U 已把 Bartworks 与 GT++ 合并进来，所以不需要单独声明它们
+    implementation("com.github.GTNewHorizons:GT5-Unofficial:5.09.54.275:dev") {
+        exclude group: "com.github.GTNewHorizons", module: "Applied-Energistics-2-Unofficial"
+        exclude group: "com.github.GTNewHorizons", module: "AE2FluidCraft-Rework"
+    }
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.58:dev")
+
+    // structurelib 通常由 GT5U 传递引入；若编译报找不到 structurelib，取消下面这行的注释
+    // implementation("com.github.GTNewHorizons:StructureLib:1.4.47:dev")
+}

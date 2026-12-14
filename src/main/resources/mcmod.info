@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "pbthub",
+    "name": "Platinum Hub",
+    "description": "GTNH 铂处理综合枢纽：单步完成铂族金属分离的多方块。结构提取自 GTNotLeisure。",
+    "version": "1.0.0",
+    "mcversion": "1.7.10",
+    "authorList": ["GTNotLeisure (original)"],
+    "credits": "Structure, recipes and logic derived from GTNotLeisure (GPL-3.0)"
+  }
+]
