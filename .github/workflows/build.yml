@@ -21,7 +21,7 @@ jobs:
 
       # GTNH 的 gtnhgradle 2.0.x 要求 Gradle 运行在 JDK 25 上
       - name: Setup Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
@@ -33,9 +33,34 @@ jobs:
           cache-read-only: false
 
       - name: Build
-        run: gradle build --no-daemon --stacktrace
+        id: build
+        shell: bash
+        run: |
+          set +e
+          gradle build --no-daemon --stacktrace > build.log 2>&1
+          code=$?
+          tail -n 80 build.log
+          if [ $code -ne 0 ]; then
+            echo "--- 把错误行转成 annotation，方便通过 API 读取 ---"
+            grep -n -A3 -E "What went wrong|Could not|error:|FAILURE|\* Try|Caused by" build.log \
+              | head -n 40 \
+              | while IFS= read -r line; do
+                  echo "::error::$line"
+                done
+          fi
+          exit $code
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload jar
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: pbthub-jar
