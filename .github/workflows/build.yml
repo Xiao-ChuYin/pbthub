@@ -39,21 +39,21 @@ jobs:
           set +e
           gradle build --no-daemon --stacktrace > build.log 2>&1
           code=$?
-          tail -n 60 build.log
           exit $code
 
-      # 失败时把关键错误行提交回仓库，方便直接读取
+      # 失败时只回传前几条关键错误，便于通过 API 直接读取
       - name: Publish failure summary
         if: failure()
         shell: bash
         run: |
           {
-            echo "============ gradle / javac 关键行 ============"
-            grep -n -E "What went wrong|Could not resolve|Could not find|does not exist|error:|symbol:|location:|FAILURE:|Caused by" build.log | head -n 150
+            echo "### 1) 前 8 条 javac 错误（含上下文）"
+            grep -n -A3 -E "\.java:[0-9]+: error:" build.log | head -n 60
             echo
-            echo "============ 依赖解析结果 ============"
-            grep -n -E "GT5-Unofficial|StructureLib|GTNHLib|retrofuturagradle|gtnhgradle" build.log | head -n 40
+            echo "### 2) 首个出错文件之前的依赖/配置提示"
+            grep -n -E "Could not resolve|Could not find|does not exist|What went wrong" build.log | head -n 15
           } > ci-failure.log
+          wc -c ci-failure.log
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ci-failure.log
